@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Galería Responsiva</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <link rel="stylesheet" href="estilos.css">
+
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+  <header>
+    <h1><i class="fas fa-images"></i>Mi Galería</h1>
+  </header>
+
+  <nav>
+    <a href="#"><i class="fas fa-house"></i>Inicio</a>
+    <a href="#galeria"><i class="fas fa-camera"></i>Galería</a>
+    <a href="#"><i class="fas fa-envelope"></i>Contacto</a>
+  </nav>
+
+  <main>
+    <h2>Galería de Imágenes</h2>
+
+    <div class="controles">
+      <button id="btnToggle"><i class="fas fa-eye-slash"></i> Ocultar / Mostrar</button>
+    </div>
+
+    <div id="tooltip">📷 Seleccionaste: <span id="titulo"></span></div>
+
+    <!-- GALERÍA RESPONSIVA -->
+    <section id="galeria">
+
+      <figure>
+        <img src="img/img1.jpg" alt="Foto 1">
+        <figcaption><i class="fas fa-star"></i> Foto 1</figcaption>
+      </figure>
+
+      <figure>
+        <img src="img/img2.jpg" alt="Foto 2">
+        <figcaption><i class="fas fa-star"></i> Foto 2</figcaption>
+      </figure>
+
+      <figure>
+        <img src="img/img3.jpg" alt="Foto 3">
+        <figcaption><i class="fas fa-star"></i> Foto 3</figcaption>
+      </figure>
+
+      <figure>
+        <img src="img/img4.jpg" alt="Foto 4">
+        <figcaption><i class="fas fa-star"></i> Foto 4</figcaption>
+      </figure>
+
+      <figure>
+        <img src="img/img5.jpg" alt="Foto 5">
+        <figcaption><i class="fas fa-star"></i> Foto 5</figcaption>
+      </figure>
+
+      <figure>
+        <img src="img/img6.jpg" alt="Foto 6">
+        <figcaption><i class="fas fa-star"></i> Foto 6</figcaption>
+      </figure>
+
+    </section>
+  </main>
+
+  <footer>
+    <i class="fas fa-code"></i> PRÁCTICA GALERÍA RESPONSIVA
+  </footer>
+
+  <script>
+    $('#galeria figure').on('click', function () {
+      const nombre = $(this).find('figcaption').text().trim();
+      $('#titulo').text(nombre);
+      $('#tooltip').fadeIn(300);
+    });
+
+    $('#btnToggle').on('click', function () {
+      $('#galeria').toggle(400);
+    });
+  </script>
+
+</body>
+</html>
